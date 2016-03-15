@@ -39,6 +39,7 @@ Bug report to http://code.google.com/p/mentohust/issues/list
         -f 自定义数据文件[默认不使用]
         -c DHCP脚本[默认dhclient]
         -q 显示SuConfig.dat的内容(如-q/path/SuConfig.dat)
+        -S 接入服务选择：0（默认）  1（有线1x上网服务，例如华农拨办公账号时需要）
 例如:	mentohust -uusername -ppassword -neth0 -i192.168.0.1 -m255.255.255.0 -g0.0.0.0
 -s0.0.0.0 -o0.0.0.0 -t8 -e30 -r15 -a0 -d1 -b0 -v4.10 -fdefault.mpf -cdhclient
 注意：使用时请确保是以root权限运行！
@@ -114,6 +115,11 @@ MacOS用户可尝试使用dhcping代替dhclient来获取IP，一般下载并复�
 ```
 mentohust -q'/RuijiePath/SuConfig.dat'
 ```
+
+## -S： ##
+如果出现认证失败：提示用户使用了不允许的接入方式!(有线网络请选择“有线1x上网”服务)。可以加上这个参数。
+目前知道华农拨办公号主要这个参数。。
+sudo mentohust -S1
 
 # 配置及认证例子 #
   * 例子一
